@@ -1,0 +1,32 @@
+// Last updated: 12/14/2026, 8:41:43 AM
+1class Solution {
+2    public boolean isBipartite(int[][] graph) {
+3        int []color=new int[graph.length];
+4        Arrays.fill(color,-1);
+5        for(int i=0;i<graph.length;i++){
+6            if(color[i]==-1){
+7              if(dfs(i,0,color,graph)==false){
+8                return false;
+9              }
+10                
+11            }
+12        }
+13        return true;
+14
+15    }
+16    public boolean dfs(int node,int clr,int[]color,int[][]graph){
+17        color[node]=clr;
+18        int []row=graph[node];
+19        for(int n:row){
+20            if(color[n]==-1){
+21                if(dfs(n,1-clr,color,graph)==false){
+22                    return false;
+23                }
+24            }
+25            else if(color[n]==clr){
+26                return false;
+27            }
+28        }
+29        return true;
+30    }
+31}
